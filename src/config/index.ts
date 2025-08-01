@@ -1,0 +1,46 @@
+'use strict';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const {
+  PORT,
+  NODE_ENV,
+  MONGO_URI,
+  LOG_LEVEL,
+  JWT_ACCESS_SECRET,
+  JWT_REFRESH_SECRET,
+  ACCESS_TOKEN_EXPIRY,
+  REFRESH_TOKEN_EXPIRY,
+  WHITELIST_ORIGINS,
+  LOGTAIL_SOURCE_TOKEN,
+  LOGTAIL_INGESTING_HOST,
+  JWT_PRIVATE_KEY,
+  JWT_PUBLIC_KEY,
+  RESEND_API_KEY,
+  RESEND_MAILER_SENDER,
+} = process.env;
+
+const env = NODE_ENV || 'development';
+
+export default {
+  env,
+  PORT,
+  NODE_ENV,
+  MONGO_URI,
+  LOG_LEVEL,
+  JWT_ACCESS_SECRET,
+  JWT_REFRESH_SECRET,
+  ACCESS_TOKEN_EXPIRY,
+  REFRESH_TOKEN_EXPIRY,
+  WHITELIST_ORIGINS: ['http://localhost:5173'],
+  LOGTAIL_SOURCE_TOKEN,
+  LOGTAIL_INGESTING_HOST,
+
+  JWT_PRIVATE_KEY,
+  JWT_PUBLIC_KEY,
+  RESEND_API_KEY,
+  RESEND_MAILER_SENDER,
+  defaultResLimit: 20,
+  defaultResOffset: 0,
+};
